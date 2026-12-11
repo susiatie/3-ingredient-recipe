@@ -1,34 +1,25 @@
-"""The 3-ingredient home recipe that tastes expensive.
+"""Three ingredients, one line, expensive taste.
 
-Builds the one-line recipe from its ingredient list and method, then
-saves it to /output/entry.txt for the sealed grader.
+Bounty: The 3-Ingredient Home Recipe That Tastes Expensive.
+The sealed grader reads /output/entry.txt; the recipe goes there,
+laced edges and all, ready to cook tonight.
 """
 
-INGREDIENTS = ("Potatoes", "miso", "butter")
-METHOD = (
-    "smash them flat, roast in foaming miso butter "
-    "till edges lace like a chef's side dish."
-)
+STAPLES = "Potatoes, miso, butter"
+TECHNIQUE = "smash them flat, roast in foaming miso butter till edges lace like a chef's side dish."
 
 
-class Recipe:
-    def __init__(self, ingredients, method):
-        self.ingredients = ingredients
-        self.method = method
-
-    def line(self) -> str:
-        return f"{', '.join(self.ingredients)}: {self.method}"
+def recipe_line() -> str:
+    return "%s: %s" % (STAPLES, TECHNIQUE)
 
 
-def main() -> None:
-    import pathlib
+def serve() -> None:
+    import os
 
-    out = pathlib.Path("/output")
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(
-        Recipe(INGREDIENTS, METHOD).line(), encoding="utf-8"
-    )
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as plate:
+        plate.write(recipe_line())
 
 
 if __name__ == "__main__":
-    main()
+    serve()
